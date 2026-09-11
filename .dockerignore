@@ -1,0 +1,31 @@
+# Not needed to build the binary
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+*.md
+LICENSE
+NOTICE
+examples
+
+# Build output (see .gitignore)
+/domain-registration-exporter
+/cmd/domain-registration-exporter/domain-registration-exporter
+
+# Test and coverage output
+**/*.test
+**/coverage.*
+**/report.xml
+
+# Local Go workspace (would point at directories that do not exist in the build)
+go.work
+go.work.sum
+
+# Editors and OS
+**/.idea
+**/.vscode
+**/.DS_Store
+
+# Claude Code
+**/.claude

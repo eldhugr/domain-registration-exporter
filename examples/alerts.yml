@@ -1,0 +1,101 @@
+groups:
+  - name: domain-registration
+    rules:
+      - alert: DomainNotRegistered
+        expr: domain_registered == 0
+        for: 30m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Domain {{ $labels.instance }} has no registry record"
+          description: "The registry no longer has a record for {{ $labels.instance }} - the registration was deleted or has fully expired."
+
+      - alert: DomainBadRegistryStatus
+        expr: domain_registration_status{status=~"clientHold|serverHold|inactive|redemptionPeriod|pendingDelete|suspended"} == 1
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Domain {{ $labels.instance }} has registry status {{ $labels.status }}"
+          description: "Status {{ $labels.status }} means the domain is suspended or about to be deleted. Act before the grace period ends."
+
+      - alert: DomainUnexpectedRegistryStatus
+        expr: domain_registration_status{status!~"ok|active|registered|addPeriod|autoRenewPeriod|renewPeriod|transferPeriod|(client|server)(Transfer|Update|Delete|Renew)Prohibited|clientHold|serverHold|inactive|redemptionPeriod|pendingDelete|suspended|dataValidationFailed"} == 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Domain {{ $labels.instance }} has unexpected registry status {{ $labels.status }}"
+          description: "A status outside the known-good set usually means the registry or registrar started a verification, data-quality or suspension process."
+
+      - alert: DomainDataValidationFailed
+        expr: domain_registration_status{status="dataValidationFailed"} == 1
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Registry data validation failed for {{ $labels.instance }}"
+          description: "The registry could not validate the registrant data. Nominet (.uk) starts a 30-day clock towards suspension here, and the delegation is pulled at the end of it. Correct the registrant record now."
+
+      - alert: DomainExpiringSoon
+        expr: (domain_registration_expiry_timestamp_seconds - time()) / 86400 < 21
+        for: 6h
+        labels:
+          severity: warning
+        annotations:
+          summary: "Domain {{ $labels.instance }} expires in {{ $value | printf \"%.0f\" }} days"
+          description: "With auto-renew enabled the expiry date should move well before this fires - a renewal that is not happening usually means a billing or registrar problem."
+
+      - alert: DomainDelegationGone
+        expr: domain_delegation_ns_records == 0
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Parent zone serves no NS records for {{ $labels.instance }}"
+          description: "The delegation was removed from the parent zone - the domain is (or will shortly be) unresolvable everywhere."
+
+      - alert: DomainDelegationUnexpectedNS
+        expr: domain_delegation_expected_ns_match == 0
+        for: 30m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Delegated nameservers for {{ $labels.instance }} do not match the expected pattern"
+          description: "The parent zone delegates to nameservers that do not match expected_ns_regexp - possible hijack, parking or accidental change."
+
+      - alert: DomainProbeFailed
+        expr: domain_probe_success == 0
+        for: 2h
+        labels:
+          severity: warning
+        annotations:
+          summary: "Domain probe for {{ $labels.instance }} keeps failing"
+          description: "Registry or DNS lookups for {{ $labels.instance }} have been failing for 2 hours."
+
+      - alert: DomainProbeNotScraped
+        expr: up{job="domain-registration"} == 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Domain probe for {{ $labels.instance }} is not being scraped"
+          description: "The /probe scrape for {{ $labels.instance }} is failing, so every registration and delegation rule for that domain is blind. Check the exporter and the scrape timeout."
+
+      - alert: DomainExporterDown
+        expr: up{job="domain-registration-exporter"} == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "domain-registration-exporter is down"
+          description: "The exporter itself is not being scraped, so no domain registration or delegation alert can fire for any domain."
+
+      - alert: DomainProbesAbsent
+        expr: absent(up{job="domain-registration"})
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No domain probes are being scraped at all"
+          description: "The domain-registration scrape job has no targets, so every domain rule is silent. The job was removed from the scrape config or its service discovery returns nothing."

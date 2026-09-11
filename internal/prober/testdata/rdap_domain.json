@@ -1,0 +1,71 @@
+{
+ "objectClassName": "domain",
+ "handle": "D0000001-EXAMPLE",
+ "ldhName": "example.co.uk",
+ "unicodeName": "example.co.uk",
+ "status": [
+  "client transfer prohibited"
+ ],
+ "events": [
+  {
+   "eventAction": "registration",
+   "eventActor": "EXAMPLEREG",
+   "eventDate": "2020-01-02T03:04:05.678901Z"
+  },
+  {
+   "eventAction": "last changed",
+   "eventDate": "2025-06-07T08:09:10Z"
+  },
+  {
+   "eventAction": "expiration",
+   "eventDate": "2030-01-02T03:04:05Z"
+  },
+  {
+   "eventAction": "transfer",
+   "eventDate": "2024-05-06T07:08:09Z"
+  }
+ ],
+ "entities": [
+  {
+   "objectClassName": "entity",
+   "handle": "EXAMPLEREG",
+   "roles": [
+    "registrar"
+   ],
+   "vcardArray": [
+    "vcard",
+    [
+     ["version", {}, "text", "4.0"],
+     ["fn", {}, "text", "Example Registrar Ltd"],
+     ["email", {}, "text", "support@registrar.example"]
+    ]
+   ]
+  },
+  {
+   "objectClassName": "entity",
+   "roles": [
+    "registrant"
+   ],
+   "vcardArray": [
+    "vcard",
+    [
+     ["version", {}, "text", "4.0"],
+     ["fn", {}, "text", ""],
+     ["email", {}, "text", "redacted@registry.example"]
+    ]
+   ]
+  }
+ ],
+ "nameservers": [
+  {"objectClassName": "nameserver", "ldhName": "ns1.example-dns.com"},
+  {"objectClassName": "nameserver", "ldhName": "ns2.example-dns.net"},
+  {"objectClassName": "nameserver", "ldhName": "ns3.example-dns.org"},
+  {"objectClassName": "nameserver", "ldhName": "ns4.example-dns.co.uk"}
+ ],
+ "secureDNS": {
+  "delegationSigned": false
+ },
+ "rdapConformance": [
+  "rdap_level_0"
+ ]
+}

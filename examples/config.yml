@@ -1,0 +1,16 @@
+modules:
+  default: {}
+
+  aws_route53:
+    timeout: 30s
+    delegation:
+      expected_ns_regexp: '\.awsdns-\d+\.(com|net|org|co\.uk)$'
+
+  registration_only:
+    delegation:
+      enabled: false
+
+  se_whois:
+    registration:
+      method: whois
+      whois_server: whois.iis.se

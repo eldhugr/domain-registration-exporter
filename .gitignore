@@ -1,0 +1,20 @@
+# Build output (go build ./cmd/domain-registration-exporter, or go build inside that directory)
+/domain-registration-exporter
+/cmd/domain-registration-exporter/domain-registration-exporter
+
+# Test and coverage output (go test -c, -coverprofile, gotestsum --junitfile)
+*.test
+coverage.*
+report.xml
+
+# Local Go workspace for developing against a checked-out dependency
+go.work
+go.work.sum
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code
+.claude/

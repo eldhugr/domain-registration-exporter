@@ -1,0 +1,73 @@
+{
+ "objectClassName": "domain",
+ "handle": "D0000001-EXAMPLE",
+ "ldhName": "example.co.uk",
+ "unicodeName": "example.co.uk",
+ "status": [
+  "client transfer prohibited"
+ ],
+ "events": [
+  {
+   "eventAction": "registration",
+   "eventActor": "EXAMPLEREG",
+   "eventDate": "2024-09-02T12:31:02.920467Z"
+  },
+  {
+   "eventAction": "last changed",
+   "eventDate": "2025-03-12T10:00:56Z"
+  },
+  {
+   "eventAction": "expiration",
+   "eventDate": "2027-09-02T12:31:02Z"
+  }
+ ],
+ "entities": [
+  {
+   "objectClassName": "entity",
+   "handle": "EXAMPLEREG",
+   "roles": [
+    "registrar"
+   ],
+   "vcardArray": [
+    "vcard",
+    [
+     ["version", {}, "text", "4.0"],
+     ["fn", {}, "text", "Example Registrar Ltd"],
+     ["email", {}, "text", "support@registrar.example"]
+    ]
+   ]
+  },
+  {
+   "objectClassName": "entity",
+   "roles": [
+    "registrant"
+   ],
+   "remarks": [
+    {
+     "title": "Data Quality",
+     "description": [
+      "Nominet was not able to match the registrant's name and/or address against a 3rd party source on 07-Mar-2025"
+     ]
+    }
+   ],
+   "vcardArray": [
+    "vcard",
+    [
+     ["version", {}, "text", "4.0"],
+     ["fn", {}, "text", ""],
+     ["email", {}, "text", "redacted@registry.example"]
+    ]
+   ]
+  }
+ ],
+ "nameservers": [
+  {"objectClassName": "nameserver", "ldhName": "ns1.example-dns.com"},
+  {"objectClassName": "nameserver", "ldhName": "ns2.example-dns.net"}
+ ],
+ "secureDNS": {
+  "delegationSigned": false
+ },
+ "rdapConformance": [
+  "rdap_level_0"
+ ]
+}
